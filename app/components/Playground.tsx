@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { Editable } from "./Editable";
 
 const DEFAULT_TEXT =
-  "brb, mom needs the phone line. left my away message on AIM and downloaded Dashboard Confessional from LimeWire. Subramanian says Dr. Patel is moving back to Chicago, ttyl!";
+  "brb, mom needs the phone line. left my away message on AIM and downloaded Paramore from LimeWire. Subramanian says Dr. Patel is moving back to Chicago, ttyl!";
 
 const PRESETS = [
   {

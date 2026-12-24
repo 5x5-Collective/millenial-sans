@@ -29,7 +29,7 @@ export default function HomePage() {
         OpenType Contextual Alternates (calt) · compiled ml classifier · Built On Geist Sans · OFL
       </p>
       <h1 className="hero-title">millennial sans</h1>
-      <p className="hero-lead">lowercases most things. but names.</p>
+      <p className="hero-lead">lowercases most things, except names.</p>
       <p className="hero-sub">
         brb, mom needs the phone line. a font for away messages, burned CDs
         and top 8 drama. It Quietly Drops The Capitals, Except On Names,
@@ -59,7 +59,7 @@ export default function HomePage() {
               fontVariantLigatures: "contextual",
             }}
           >
-            Hey Sarah, Are We Still Burning That Dashboard Confessional Mix CD?
+            Hey Sarah, Are We Still Burning That Paramore Mix CD?
           </p>
         </div>
         <div className="compare-card">
@@ -72,7 +72,7 @@ export default function HomePage() {
               fontVariantLigatures: "none",
             }}
           >
-            Hey Sarah, Are We Still Burning That Dashboard Confessional Mix CD?
+            Hey Sarah, Are We Still Burning That Paramore Mix CD?
           </p>
         </div>
       </section>
@@ -130,8 +130,9 @@ export default function HomePage() {
         <div className="limits">
           <p className="section-label">What It Doesn&apos;t Do</p>
           <p>
-            ALL CAPS Names And Acronyms Like NYC Or SF Lowercase With The Rest
-            Of The Shout. Because Scoring Is Purely Morphological Plus Position,
+            all caps shouting lowercases completely, and so does chat slang
+            like brb, omg or ttyl. proper-noun acronyms like AIM, NYC and MTV
+            stay in caps in normal prose, but lowercase inside a shout. Because Scoring Is Purely Morphological Plus Position,
             Strongly English-Looking Suffixes Like -tion Can Pull Even
             Mid-Sentence Brands Lowercase (wrote it in Notion). Accented
             Capitals Stay As Typed.

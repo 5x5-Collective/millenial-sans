@@ -10,7 +10,7 @@ const ROWS = [
   "Stripe pattern looks great, but I paid with Stripe.",
   "Subramanian changed her away message on AIM.",
   "ping Okafor on AIM before he signs off.",
-  "Dabrowski burned a mix CD of The Postal Service for Fujimoto.",
+  "Dabrowski burned a mix CD of Radiohead for Fujimoto.",
   "Jankovic and Adeyemi commented on my MySpace profile.",
   "I Literally Cannot Believe Winamp Crashed Again.",
   "Dr. Patel and Dr Patel moved back to Chicago from New York.",

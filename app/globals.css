@@ -132,7 +132,7 @@ textarea {
 
 .hero-lead {
   margin: 22px 0 0;
-  max-width: 18ch;
+  max-width: 40ch;
   font-size: clamp(28px, 4.4vw, 42px);
   font-weight: 700;
   letter-spacing: -0.035em;

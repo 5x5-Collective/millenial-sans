@@ -78,6 +78,11 @@ NEGATIVE_OVERRIDES = sorted(set([
     "Partnership", "Apartment", "Designer", "Married", "Sharing",
 ]))
 
+PROPER_ACRONYMS = [
+    "AIM", "NYC", "LA", "SF", "USA", "UK", "MTV", "HBO", "ESPN", "IBM", "NASA",
+    "NBA", "NFL", "MIT", "NYU", "UCLA", "CNN", "BBC", "NPR", "FBI", "CIA",
+]
+
 HONORIFICS = ["Mr", "Ms", "Mrs", "Dr", "Prof", "Sen", "Rep", "Gov", "Pres", "Rev"]
 CUES_TITLE = ["Mr", "Ms", "Mrs", "Dr", "Prof", "Sen", "Rep", "Gov", "Pres", "Rev",
               "Aunt", "Uncle", "Cousin", "Coach"]
@@ -169,6 +174,28 @@ def build_fea(model):
                 L.append(f"  sub @S{k} by @S{nk};")
         L.append(f"}} {name};")
         L.append("")
+
+    # Proper-noun acronyms (AIM, NYC, MTV...) stay ALL CAPS in normal prose.
+    # They are locked before the ALL CAPS sweep, unless they sit inside a
+    # shouting run (an ALL CAPS word right before or after, e.g. "OMG AIM IS DOWN")
+    # or are glued to another letter. Chat slang (BRB, OMG, TTYL...) is not listed.
+    L.append("lookup mill_acronym_lock useExtension {")
+    for ac in sorted(PROPER_ACRONYMS, key=len, reverse=True):
+        ag = list(ac)
+        rest = " ".join(ag[1:])
+        L.append("  ignore sub @ALPHA %s' %s;" % (ag[0], rest))
+        L.append("  ignore sub %s' %s @ALPHA;" % (ag[0], rest))
+        L.append("  ignore sub @UPPER space %s' %s;" % (ag[0], rest))
+        L.append("  ignore sub %s' %s space @UPPER;" % (ag[0], rest))
+        # lock one letter at a time (multiple substitution is not allowed):
+        # the first letter, then each following letter only if the previous is locked
+        L.append("  sub %s' %s by %s.mill;" % (ag[0], rest, ag[0]))
+        for i in range(1, len(ag)):
+            before = " ".join(c + ".mill" for c in ag[:i])
+            after = " ".join(ag[i + 1:])
+            L.append("  sub %s %s' %s by %s.mill;" % (before, ag[i], after, ag[i]))
+    L.append("} mill_acronym_lock;")
+    L.append("")
 
     L.append("lookup mill_allcaps useExtension {")
     L.append("  sub @UPPER @UPPER' by @LOWER;")
@@ -328,7 +355,7 @@ def build_fea(model):
     L.append("")
 
     L.append("feature calt {")
-    for lk in ["mill_allcaps", "mill_cue_exc", "mill_lock", "mill_camel",
+    for lk in ["mill_acronym_lock", "mill_allcaps", "mill_cue_exc", "mill_lock", "mill_camel",
                "mill_force_lower", "ml_init_prior"] + ml_lookups + ["ml_threshold"]:
         L.append(f"  lookup {lk};")
     L.append("} calt;")
