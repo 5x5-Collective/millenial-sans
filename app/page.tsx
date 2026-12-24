@@ -6,7 +6,7 @@ export default function HomePage() {
   return (
     <main className="page">
       <header className="topbar">
-        <div className="wordmark">Millennial Sans</div>
+        <div className="wordmark">millennial sans</div>
         <div className="topbar-actions">
           <a
             className="btn btn-ghost"
@@ -20,19 +20,20 @@ export default function HomePage() {
             Download
           </a>
           <a className="btn" href="/fonts/MillennialSans-fonts.zip" download>
-            Download Millennial Sans (.zip)
+            download millennial sans (.zip)
           </a>
         </div>
       </header>
 
       <p className="kicker">
-        OpenType Contextual Alternates (calt) · Compiled ML Classifier · Built On Geist Sans · OFL
+        OpenType Contextual Alternates (calt) · compiled ml classifier · Built On Geist Sans · OFL
       </p>
-      <h1 className="hero-title">Millennial Sans</h1>
-      <p className="hero-lead">Lowercases Most Things. But Names.</p>
+      <h1 className="hero-title">millennial sans</h1>
+      <p className="hero-lead">lowercases most things. but names.</p>
       <p className="hero-sub">
-        Type Like The Group Chat. A Quantized Classifier Inside The Font
-        Quietly Drops The Capitals, Except On Names, Places And Brands.
+        brb, mom needs the phone line. a font for away messages, burned CDs
+        and top 8 drama. It Quietly Drops The Capitals, Except On Names,
+        Places And Brands.
       </p>
 
       <Playground />
@@ -49,7 +50,7 @@ export default function HomePage() {
 
       <section className="section compare">
         <div className="compare-card">
-          <p className="section-label">Bold, calt On</p>
+          <p className="section-label">bold, calt on</p>
           <p
             className="big"
             style={{
@@ -58,11 +59,11 @@ export default function HomePage() {
               fontVariantLigatures: "contextual",
             }}
           >
-            Hey Sarah, Did Maya And Priya See The Venmo Request?
+            Hey Sarah, Are We Still Burning That Dashboard Confessional Mix CD?
           </p>
         </div>
         <div className="compare-card">
-          <p className="section-label">calt Off · Plain Geist Capitals</p>
+          <p className="section-label">calt off · plain geist capitals</p>
           <p
             className="big"
             style={{
@@ -71,7 +72,7 @@ export default function HomePage() {
               fontVariantLigatures: "none",
             }}
           >
-            Hey Sarah, Did Maya And Priya See The Venmo Request?
+            Hey Sarah, Are We Still Burning That Dashboard Confessional Mix CD?
           </p>
         </div>
       </section>
@@ -144,7 +145,7 @@ export default function HomePage() {
         <div className="download-grid">
           <div>
             <a className="btn" href="/fonts/MillennialSans-fonts.zip" download>
-              Download Millennial Sans (.zip)
+              download millennial sans (.zip)
             </a>
             <ul className="file-list">
               <li>

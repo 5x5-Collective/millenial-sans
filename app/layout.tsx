@@ -6,11 +6,11 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://millenial-sans.5x5.studio"),
   title: "Millennial Sans",
   description:
-    "An OpenType font for group-chat energy: it lowercases most things, but keeps names capitalized. Built on Geist Sans.",
+    "An OpenType font for 2005 away-message energy: it lowercases most things, but keeps names capitalized. Built on Geist Sans.",
   openGraph: {
     title: "Millennial Sans",
     description:
-      "Type like the group chat. The font quietly drops the capitals, except on names, places, and brands.",
+      "brb, mom needs the phone line. The font quietly drops the capitals, except on names, places, and brands.",
     url: "https://millenial-sans.5x5.studio",
     siteName: "Millennial Sans",
     type: "website",

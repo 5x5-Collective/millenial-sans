@@ -4,21 +4,22 @@ import { useState } from "react";
 import { Editable } from "./Editable";
 
 const ROWS = [
-  "we track bugs in Linear. Linear regression is cool.",
+  "downloaded it from LimeWire. we track bugs in Linear. Linear regression is cool.",
+  "left my away message on AIM. Aim higher next time.",
   "we code in Cursor. Cursor blinked on screen.",
-  "open it in Raycast and publish on Substack. Stripe pattern looks great.",
-  "Subramanian joined the call. Dabrowski emailed the deck.",
-  "Fujimoto, Jankovic, and Adeyemi are reviewing it. ping Okafor on slack.",
-  "I Literally Cannot Believe This Happened To The Group Chat.",
-  "Hey Priya, Did You See What Sarah Said In The Group Chat Today?",
-  "Dr Patel And Dr. Patel Met Alex In New York For Oat Milk Matcha.",
-  "New Plans In New York. Long Brunch On Long Island.",
-  "Don't Forget O'Brien, McDonald And MacArthur. No Worries If Not.",
-  "I. M. Pei Walked Through Central Park. It Was I. Then We Left.",
+  "Stripe pattern looks great, but I paid with Stripe.",
+  "Subramanian changed her away message on AIM.",
+  "ping Okafor on AIM before he signs off.",
+  "Dabrowski burned a mix CD of The Postal Service for Fujimoto.",
+  "Jankovic and Adeyemi commented on my MySpace profile.",
+  "I Literally Cannot Believe Winamp Crashed Again.",
+  "Dr. Patel and Dr Patel moved back to Chicago from New York.",
+  "BRB MOM NEEDS THE PHONE LINE",
   "see you in May on Monday? Hi May, Dear April.",
-  "Hi Devon, Can You Venmo Me For The Trader Joe's Run? No Worries If Not.",
-  "Hi Team, Per My Last Email, Please Review The Deck Tomorrow With Alex.",
-  "OMG WAIT WHAT IS HAPPENING RIGHT NOW",
+  "I'll be on AIM after school. I think I'm ready for the top 8.",
+  "Hey Priya, Did You Burn That Mix CD?",
+  "Hi Team, Please Update Your Away Messages By Monday.",
+  "Don't forget O'Brien and McDonald at Blockbuster.",
 ];
 
 export function Specimen() {
@@ -31,8 +32,8 @@ export function Specimen() {
   return (
     <div className="specimen">
       <div className="spec-head">
-        <span>What You Type</span>
-        <span>What Millennial Sans Renders</span>
+        <span>what you type</span>
+        <span>what millennial sans renders</span>
       </div>
       {rows.map((row, index) => (
         <div className="spec-row" key={index}>

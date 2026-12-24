@@ -58,7 +58,7 @@ MONTHS_DAYS = [
 
 # High-frequency ordinary English words that otherwise score >= 6 in the char-n-gram FST
 NEGATIVE_OVERRIDES = sorted(set([
-    "Cannot", "Anyone", "Yesterday", "Customer", "Maybe",
+    "Cannot", "Anyone", "Yesterday", "Customer", "Maybe", "Millennial", "Millennials",
     "Has", "Which", "Number", "Group", "Much", "Media", "Personal", "Value",
     "Model", "Human", "Cart", "Person", "Password", "Hard", "Seller",
     "Analysis", "Similar", "Further", "Conference", "Calendar", "Written",

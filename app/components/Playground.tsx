@@ -4,32 +4,36 @@ import { useMemo, useState } from "react";
 import { Editable } from "./Editable";
 
 const DEFAULT_TEXT =
-  "Hi Maya, I LITERALLY Cannot Believe Dr. Patel And Subramanian Canceled New York Plans—we track bugs in Linear while Linear regression runs in the background. Venmo Me ASAP, No Worries If Not!";
+  "brb, mom needs the phone line. left my away message on AIM and downloaded Dashboard Confessional from LimeWire. Subramanian says Dr. Patel is moving back to Chicago, ttyl!";
 
 const PRESETS = [
   {
-    label: "Group Chat",
-    text: "Hi Maya, I LITERALLY Cannot Believe Priya Canceled Brooklyn Plans To Stay In With Oat Milk Matcha.",
+    label: "away message",
+    text: "brb, mom needs the phone line. I'll change my away message when I'm back on AIM.",
   },
   {
-    label: "Source-Casing & Brands",
-    text: "we track bugs in Linear and code in Cursor. Linear regression is cool. Cursor blinked on screen.",
+    label: "LimeWire & brands",
+    text: "downloaded it from LimeWire. we track bugs in Linear. Linear regression is cool.",
   },
   {
-    label: "Unseen World Names",
-    text: "Subramanian joined the call. Dabrowski sent the deck. Fujimoto, Jankovic, and Adeyemi are on it.",
+    label: "unseen world names",
+    text: "Subramanian changed her away message. Dabrowski burned a CD. ping Okafor on AIM.",
   },
   {
-    label: "Dr. Patel In New York",
-    text: "Dr. Patel Flew From New York To San Francisco For Oat Milk Matcha And A Soft Launch.",
+    label: "MySpace top 8",
+    text: "Fujimoto, Jankovic and Adeyemi are in my MySpace Top 8.",
   },
   {
-    label: "Surnames & Initials",
-    text: "Sarah O'Brien, McDonald, And I. M. Pei Met Near Central Park In May.",
+    label: "Dr. Patel in Chicago",
+    text: "Dr. Patel moved from New York to Chicago with a new Motorola Razr.",
   },
   {
-    label: "ALL CAPS Energy",
-    text: "OMG THIS MATCHA IS SO GOOD PLEASE SEND THE VENMO ASAP",
+    label: "Title Case & months",
+    text: "I Literally Cannot Believe Winamp Crashed Again. see you in May on Monday.",
+  },
+  {
+    label: "all caps energy",
+    text: "OMG BRB MOM NEEDS THE PHONE LINE TTYL",
   },
 ] as const;
 
@@ -57,14 +61,14 @@ export function Playground() {
             aria-pressed={calt}
             onClick={() => setCalt(true)}
           >
-            calt On
+            calt on
           </button>
           <button
             type="button"
             aria-pressed={!calt}
             onClick={() => setCalt(false)}
           >
-            calt Off
+            calt off
           </button>
         </div>
 
@@ -132,7 +136,7 @@ export function Playground() {
         {split ? (
           <>
             <div className="pane">
-              <p className="pane-label">What You Type</p>
+              <p className="pane-label">what you type</p>
               <Editable
                 className="editor"
                 ariaLabel="Raw Typed Text"
@@ -146,7 +150,7 @@ export function Playground() {
               />
             </div>
             <div className="pane">
-              <p className="pane-label">What Millennial Sans Renders</p>
+              <p className="pane-label">what millennial sans renders</p>
               <Editable
                 className="editor"
                 ariaLabel="Shaped Text"
@@ -163,7 +167,7 @@ export function Playground() {
         ) : (
           <div className="pane">
             <p className="pane-label">
-              {calt ? "Live Rendering · calt On" : "Underlying Capitals · calt Off"}
+              {calt ? "live rendering · calt on" : "underlying capitals · calt off"}
             </p>
             <Editable
               className="editor"
@@ -181,8 +185,8 @@ export function Playground() {
       </div>
 
       <p className="hint">
-        Click In And Type Like The Group Chat. The Underlying Characters Never
-        Change — OpenType calt Runs The Compiled Classifier While Drawing.
+        Click In And Type Like It&apos;s 2005. The Underlying Characters Never
+        Change — OpenType calt runs the compiled classifier while drawing.
       </p>
     </div>
   );
