@@ -1,0 +1,29 @@
+# dependencies
+node_modules
+.pnp
+.pnp.js
+
+# next
+.next
+out
+next-env.d.ts
+
+# debug / env
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env
+.env*.local
+
+# font rebuild artifacts
+font/geist
+font/millennial.fea
+font/build_stats.json
+font/MillennialSans-*.ttf
+font/MillennialSans-*.woff2
+__pycache__/
+*.pyc
+
+# os
+.DS_Store
+*.pem
