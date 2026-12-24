@@ -8,6 +8,14 @@ export default function HomePage() {
       <header className="topbar">
         <div className="wordmark">Millennial Sans</div>
         <div className="topbar-actions">
+          <a
+            className="btn btn-ghost"
+            href="https://github.com/5x5-Collective/millenial-sans"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
           <a className="btn btn-ghost" href="#download">
             Download
           </a>
@@ -18,13 +26,13 @@ export default function HomePage() {
       </header>
 
       <p className="kicker">
-        OpenType Contextual Alternates (calt) · Built On Geist Sans · OFL
+        OpenType Contextual Alternates (calt) · Compiled ML Classifier · Built On Geist Sans · OFL
       </p>
       <h1 className="hero-title">Millennial Sans</h1>
       <p className="hero-lead">Lowercases Most Things. But Names.</p>
       <p className="hero-sub">
-        Type Like The Group Chat. The Font Quietly Drops The Capitals, Except
-        On Names, Places And Brands.
+        Type Like The Group Chat. A Quantized Classifier Inside The Font
+        Quietly Drops The Capitals, Except On Names, Places And Brands.
       </p>
 
       <Playground />
@@ -70,45 +78,51 @@ export default function HomePage() {
 
       <section className="section" id="how">
         <p className="section-label">How It Works</p>
-        <h2>Contextual Alternates, Not A Text Transform.</h2>
+        <h2>A Compiled Classifier Inside OpenType GSUB.</h2>
         <p>
           Millennial Sans Keeps Your Capitals In The File, The Clipboard, And
-          The DOM. A GSUB calt Feature Decides, Glyph By Glyph, Whether A
-          Capital Should Draw As Its Lowercase Form.
+          The DOM. No JavaScript Runs While Shaping — An 11-State Finite-State
+          Machine Inside The Font&apos;s calt Feature Scores Each Capitalized
+          Word Live.
         </p>
         <div className="grid-2">
           <ul className="rule-list">
             <li>
-              <strong>1,217 Protected Names, Places, And Brands.</strong> A
-              Curated Title-Case Dictionary Keeps Maya, Brooklyn, Slack, And
-              Friends Capitalized.
+              <strong>420-Feature Quantized Char-N-Gram FST.</strong> A Sparse
+              L1 Logistic Regression Trained On W-NUT 17 And World Name Data Is
+              Quantized To Integer Weights (-3..+3) And Compiled Into 11
+              Discrete Glyph States, Catching Unseen Names Like Subramanian,
+              Dabrowski, Fujimoto, And Adeyemi.
             </li>
             <li>
-              <strong>31 Contextual Cues.</strong> Hi, Hey, Dear, Thanks, From,
-              Meet, Hello, And Honorifics Tell The Font That The Next Word Is A
-              Name — Even If It Is Not In The Dictionary.
+              <strong>Source-Casing Positional Prior.</strong> Capitals Typed
+              Mid-Sentence After A Lowercase Word Get A Positive Prior (we track
+              bugs in Linear), While Sentence-Initial Capitals And Title Case
+              Chains Get A Negative Prior (Linear regression is cool.).
             </li>
             <li>
-              <strong>Honorifics And Two-Word Places.</strong> Lookahead And
-              Lookbehind Keep Dr. Patel, New York, Long Island, And The United
-              States Intact, While Standalone New, Long, And United Still Drop.
+              <strong>Core Whitelist, Cues, And Places.</strong> 252
+              High-Frequency Names And Brands, 29 Greeting And Honorific Cues
+              (Hi, Dear, Dr. Patel), Two-Word Places (New York, Central Park),
+              Initials, And O&apos;Brien / McDonald Forms Stay Intact.
             </li>
           </ul>
           <ul className="rule-list">
             <li>
               <strong>Geist liga Compatibility.</strong> fi / fl / ff / tt
-              Ligatures Still Work. calt Lookups Run First So Traps Like
-              Matthew, Benefit, And Scott Survive.
+              Ligatures Still Work. calt Lookups Run First So Names Like
+              Matthew, Sofia, And Seattle Survive Intact.
             </li>
             <li>
-              <strong>32-Bit Extension Lookups.</strong> The Dictionary Is Too
-              Large For 16-Bit Offsets, So Every Millennial Lookup Uses
-              useExtension.
+              <strong>32-Bit Extension Lookups (~110 KB WOFF2).</strong> All 85
+              GSUB Lookups Use useExtension So Offsets Never Overflow, Shaping
+              In Under 0.3 ms Per Sentence In HarfBuzz.
             </li>
             <li>
-              <strong>182 / 182 HarfBuzz Tests.</strong> Honorifics, Places,
-              Initials, O&apos;Brien / McDonald Forms, Months Versus Names, And
-              ALL CAPS Are Checked Against Expected Shaping.
+              <strong>Months, Days, And Guardrails.</strong> Standalone I,
+              Contractions (I&apos;m, I&apos;ll), Months, Days, And Common
+              English Overrides Lowercase Cleanly Unless Preceded By A Name Cue
+              Like Hi May.
             </li>
           </ul>
         </div>
@@ -116,9 +130,10 @@ export default function HomePage() {
           <p className="section-label">What It Doesn&apos;t Do</p>
           <p>
             ALL CAPS Names And Acronyms Like NYC Or SF Lowercase With The Rest
-            Of The Shout. Unlisted Names Without A Cue Lowercase Too. Accented
-            Capitals Stay As Typed. The Font Shapes Latin Letters; It Does Not
-            Rewrite Your Text.
+            Of The Shout. Because Scoring Is Purely Morphological Plus Position,
+            Strongly English-Looking Suffixes Like -tion Can Pull Even
+            Mid-Sentence Brands Lowercase (wrote it in Notion). Accented
+            Capitals Stay As Typed.
           </p>
         </div>
       </section>
@@ -186,7 +201,11 @@ export default function HomePage() {
       <footer className="footer">
         <p>
           Source:{" "}
-          <a href="https://github.com/5x5-Collective/millenial-sans">
+          <a
+            href="https://github.com/5x5-Collective/millenial-sans"
+            target="_blank"
+            rel="noreferrer"
+          >
             github.com/5x5-Collective/millenial-sans
           </a>
         </p>

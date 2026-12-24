@@ -4,21 +4,21 @@ import { useState } from "react";
 import { Editable } from "./Editable";
 
 const ROWS = [
-  "I Literally Cannot Believe Maya And Priya Canceled Brooklyn Plans To Stay In.",
+  "we track bugs in Linear. Linear regression is cool.",
+  "we code in Cursor. Cursor blinked on screen.",
+  "open it in Raycast and publish on Substack. Stripe pattern looks great.",
+  "Subramanian joined the call. Dabrowski emailed the deck.",
+  "Fujimoto, Jankovic, and Adeyemi are reviewing it. ping Okafor on slack.",
+  "I Literally Cannot Believe This Happened To The Group Chat.",
   "Hey Priya, Did You See What Sarah Said In The Group Chat Today?",
   "Dr Patel And Dr. Patel Met Alex In New York For Oat Milk Matcha.",
   "New Plans In New York. Long Brunch On Long Island.",
-  "United We Stand In The United States.",
-  '"Hey Priya," Said Maya\'s Mom. (Sarah) — New York\'s Finest.',
   "Don't Forget O'Brien, McDonald And MacArthur. No Worries If Not.",
-  "I. M. Pei And F. Scott Fitzgerald. It Was I. Then We Left.",
-  "Aunt May, Sen. Warren And Gov. Newsom Walked Through Central Park.",
-  "Wall Street, Silicon Valley And The New York Times.",
-  "in May? on April 12? Will This Work? Hi May, Dear April.",
+  "I. M. Pei Walked Through Central Park. It Was I. Then We Left.",
+  "see you in May on Monday? Hi May, Dear April.",
   "Hi Devon, Can You Venmo Me For The Trader Joe's Run? No Worries If Not.",
-  "Hi Team, Per My Last Email, Please Review The Same Deck Tomorrow With Alex And Sam.",
+  "Hi Team, Per My Last Email, Please Review The Deck Tomorrow With Alex.",
   "OMG WAIT WHAT IS HAPPENING RIGHT NOW",
-  "Thanks Everyone! Hey Guys, Hi All. Hey There.",
 ];
 
 export function Specimen() {

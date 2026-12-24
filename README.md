@@ -1,123 +1,50 @@
 # Millennial Sans
 
-Millennial Sans is an OpenType font that **lowercases most things, but keeps names capitalized**.
+An OpenType font built on [Geist Sans](https://github.com/vercel/geist-font) that lowercases almost everything via `calt` (Contextual Alternates) while preserving names, places, and brands—powered by a quantized character n-gram classifier and positional prior compiled directly into OpenType `GSUB`.
 
-You type like the group chat: oat milk matcha plans, a Venmo request, “per my last email,” or a last-minute cancel to stay in. The font draws most capitals as lowercase letters, and leaves names, places, brands, honorifics, and initials standing. The characters in the file never change — only the glyphs do.
-
-This repository contains the compiled fonts, the landing page, and the source used to rebuild Millennial Sans from [Geist Sans](https://github.com/vercel/geist-font).
-
-Live specimen: [https://millenial-sans.5x5.studio](https://millenial-sans.5x5.studio)
+Live playground & downloads: **[millenial-sans.5x5.studio](https://millenial-sans.5x5.studio)**
 
 ## How it works
 
-Millennial Sans is Geist Sans plus a `calt` (contextual alternates) feature in the OpenType `GSUB` table. Lookups run in this order:
+Millennial Sans keeps your original capitalization intact in the DOM, file, and clipboard. When HarfBuzz, CoreText, or DirectWrite shapes text with `calt` enabled (on by default in browsers, macOS, and Figma), an 11-state finite-state machine inside `GSUB` scores every capitalized word:
 
-1. **ALL CAPS** — an uppercase letter that touches another uppercase letter is drawn lowercase, including possessives like `SARAH'S`.
-2. **Cue exceptions** — after `Hi` / `Hey` / `Thanks` / `Dear` / `From`, ordinary words such as `Team`, `Guys`, and `Everyone` still lowercase.
-3. **Shadow words** — ordinary words that begin with a protected name (`Literally` ← `Li`, `Tomorrow` ← `Tom`, `Sample` ← `Sam`) are forced lowercase so the dictionary cannot save them.
-4. **Start-of-text locks** — a capital right after a cue at the very beginning of the text is swapped for a locked copy so later rules cannot erase it.
-5. **Main pass**
-   - keep a capital after one of **31 contextual cues** (`hi Maya`, `dear April`, `Dr. Patel`, `from Cursor`, …)
-   - keep honorifics when they are followed by a Title-case name
-   - keep both words of two-word places (`New York`, `San Francisco`, `Long Island`) via lookahead / lookbehind
-   - keep **1,217** curated Title-case names, places, and brands
-   - keep apostrophe and Mc/Mac surnames (`O'Brien`, `McDonald`, `MacArthur`)
-   - keep initials (`I. M. Pei`, `F. Scott Fitzgerald`, `E.B. White`)
-   - lowercase leftover capitals, including camelCase leftovers
-6. **Unlock** — locked capitals are restored to normal capital glyphs.
+1. **ALL CAPS & camelCase sweep:** Shouting (`OMG PLEASE SEND IT ASAP`) and `camelCase` lowercase cleanly.
+2. **Core whitelist, contextual cues & places:** 252 high-frequency names/places/brands, 29 greeting and honorific cues (`Hi`, `Dear`, `Dr. Patel`), two-word places (`New York`, `Central Park`), initials (`I. M. Pei`), and `O'Brien` / `McDonald` forms are locked uppercase; standalone `I`/`I'm`, months, days, and 110 high-frequency English overrides are forced lowercase (unless preceded by a cue like `Hi May`).
+3. **Source-casing positional prior:** Capitals typed mid-sentence after a lowercase word initialize to state `s8` (`we track bugs in Linear` keeps `Linear`); sentence-initial capitals and Title Case chains initialize to state `s3` (`Linear regression is cool.` drops to `linear`).
+4. **420-feature quantized char-n-gram FST:** A sparse L1 logistic regression trained on W-NUT 17, Google 10k English words, NameDatabases world names, and US Census surnames is quantized to integer weights (`-3..+3`) and compiled into 16 `useExtension` lookups that step the leading capital's state glyph (`A.s0..Z.s10`) before a final threshold lookup (`s >= 6` stays uppercase).
+5. **Geist `liga` compatibility:** All `calt` lookups sit at the front of `GSUB.LookupList` so Geist's `fi`/`fl`/`ff`/`tt` ligatures run afterward without breaking names like `Matthew`, `Sofia`, or `Seattle`.
 
-The dictionary is large enough to overflow 16-bit lookup offsets, so every Millennial lookup uses 32-bit Extension (`useExtension`) positioning. Geist’s `liga` feature (`fi` / `fl` / `ff` / `tt`) is preserved; `calt` lookups are moved to the front of the lookup list so sequences like `Matthew`, `Benefit`, and `Scott` are not broken by ligatures.
+## Weights & downloads
 
-`font/test_shaping.py` shapes **182** sentences with HarfBuzz and checks the result.
+Compiled fonts live in `public/fonts/`:
 
-### Honest limits
+- `MillennialSans-Regular.ttf` / `MillennialSans-Regular.woff2` (~110 KB)
+- `MillennialSans-Bold.ttf` / `MillennialSans-Bold.woff2` (~111 KB)
+- `MillennialSans-fonts.zip` (both weights + `OFL.txt`)
 
-- ALL CAPS names and acronyms (`MAYA`, `NYC`, `SF`) lowercase with the rest of the shout.
-- Unlisted names lowercase unless a cue (`Hi Devon`) or another rule protects them.
-- Accented capitals stay as typed.
-- Ambiguous name-words that are also ordinary English (`May`, `Will`, `Mark`, months, days) stay lowercase unless a cue is present: `in May` → `in may`, `Hi May` → `hi May`.
-
-## Download
-
-Grab the zip from the site, or use the files in [`public/fonts/`](public/fonts/):
-
-| File | Use |
-| --- | --- |
-| [`MillennialSans-fonts.zip`](public/fonts/MillennialSans-fonts.zip) | Regular + Bold `.ttf` / `.woff2` and `OFL.txt` |
-| [`MillennialSans-Regular.ttf`](public/fonts/MillennialSans-Regular.ttf) | Desktop Regular |
-| [`MillennialSans-Bold.ttf`](public/fonts/MillennialSans-Bold.ttf) | Desktop Bold |
-| [`MillennialSans-Regular.woff2`](public/fonts/MillennialSans-Regular.woff2) | Web Regular |
-| [`MillennialSans-Bold.woff2`](public/fonts/MillennialSans-Bold.woff2) | Web Bold |
-| [`OFL.txt`](public/fonts/OFL.txt) | SIL Open Font License 1.1 |
-
-### CSS
-
-```css
-@font-face {
-  font-family: "Millennial Sans";
-  src: url("MillennialSans-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Millennial Sans";
-  src: url("MillennialSans-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-body {
-  font-family: "Millennial Sans", sans-serif;
-  font-feature-settings: "calt" 1;
-  font-variant-ligatures: contextual;
-}
-```
-
-Turn the effect off with `font-feature-settings: "calt" 0`.
-
-### Desktop
-
-- **macOS:** open the `.ttf` files in Font Book and install.
-- **Windows:** right-click each `.ttf` and choose Install.
-- **Figma:** install the fonts locally, restart Figma, and enable contextual alternates if a text style has `calt` turned off.
-
-## Rebuild and test
-
-The build expects Geist Sans TrueType files and Python packages `fonttools` and `brotli`. Tests also need `uharfbuzz`.
+## Building the fonts
 
 ```bash
-# from the repo root
-git clone --depth 1 https://github.com/vercel/geist-font font/geist/geist-font
-
-python3 -m pip install fonttools brotli uharfbuzz
+python3 -m pip install fonttools brotli uharfbuzz scikit-learn numpy
 
 cd font
-python3 build_font.py
-python3 test_shaping.py Regular
-python3 test_shaping.py Bold
+python3 compile_font.py
+python3 verify_both.py
 ```
 
-`build_font.py` reads `names_raw.txt`, writes `MillennialSans-Regular.ttf` / `MillennialSans-Bold.ttf` (and matching `.woff2` files) into `font/`, and regenerates `shadow_words.txt`. Copy the compiled files into `public/fonts/` and refresh `MillennialSans-fonts.zip` when you ship a new build.
-
-`names_raw.txt` is the source dictionary. Words that are also ordinary English, months, or days are listed as `AMBIGUOUS` in `build_font.py` and are protected only after a cue.
+`font/model.json` holds the trained quantized weights from `font/train_model.py`. `font/compile_font.py` compiles Regular and Bold from Geist Sans TTFs, writes `MillennialSans-Regular` / `MillennialSans-Bold` (`.ttf` and `.woff2`) and `MillennialSans-fonts.zip`.
 
 ## Landing page
 
-The site is a Next.js App Router app. It loads Millennial Sans from `/fonts/` and turns `calt` on globally. The playground is prefilled with group-chat copy so you can poke at names, places, Venmo requests, and ALL CAPS energy.
+The site is a Next.js App Router app that loads Millennial Sans from `/fonts/` with `calt` enabled globally.
 
 ```bash
 npm install
 npm run dev
-```
-
-```bash
 npm run build
 ```
 
-Vercel detects Next.js with zero extra config. Production is [millenial-sans.5x5.studio](https://millenial-sans.5x5.studio).
+Production is deployed on Vercel at [millenial-sans.5x5.studio](https://millenial-sans.5x5.studio).
 
 ## License
 

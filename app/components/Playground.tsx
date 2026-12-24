@@ -4,12 +4,20 @@ import { useMemo, useState } from "react";
 import { Editable } from "./Editable";
 
 const DEFAULT_TEXT =
-  "Hi Maya, I LITERALLY Cannot Believe Dr. Patel And Priya Canceled New York Plans To Stay In With Oat Milk Matcha. Meeting Sarah O'Brien And I. M. Pei Near Central Park In May—Venmo Me ASAP, No Worries If Not!";
+  "Hi Maya, I LITERALLY Cannot Believe Dr. Patel And Subramanian Canceled New York Plans—we track bugs in Linear while Linear regression runs in the background. Venmo Me ASAP, No Worries If Not!";
 
 const PRESETS = [
   {
     label: "Group Chat",
-    text: "Hi Maya, I LITERALLY Cannot Believe Priya Canceled Brooklyn Plans To Stay In.",
+    text: "Hi Maya, I LITERALLY Cannot Believe Priya Canceled Brooklyn Plans To Stay In With Oat Milk Matcha.",
+  },
+  {
+    label: "Source-Casing & Brands",
+    text: "we track bugs in Linear and code in Cursor. Linear regression is cool. Cursor blinked on screen.",
+  },
+  {
+    label: "Unseen World Names",
+    text: "Subramanian joined the call. Dabrowski sent the deck. Fujimoto, Jankovic, and Adeyemi are on it.",
   },
   {
     label: "Dr. Patel In New York",
@@ -17,15 +25,7 @@ const PRESETS = [
   },
   {
     label: "Surnames & Initials",
-    text: "Sarah O'Brien, F. Scott Fitzgerald, And I. M. Pei Met At Central Park.",
-  },
-  {
-    label: "Ligature Traps",
-    text: "Matthew, Sofia, And Scott Grabbed Trader Joe's Snacks In Seattle Before Netflix And Cloudflare.",
-  },
-  {
-    label: "Months Vs. Names",
-    text: "Hi May! Are We Still Meeting In May Or On April 12? No Worries If Not.",
+    text: "Sarah O'Brien, McDonald, And I. M. Pei Met Near Central Park In May.",
   },
   {
     label: "ALL CAPS Energy",
@@ -182,7 +182,7 @@ export function Playground() {
 
       <p className="hint">
         Click In And Type Like The Group Chat. The Underlying Characters Never
-        Change — OpenType calt Only Swaps Glyphs While Drawing.
+        Change — OpenType calt Runs The Compiled Classifier While Drawing.
       </p>
     </div>
   );
